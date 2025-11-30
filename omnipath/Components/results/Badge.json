@@ -1,0 +1,78 @@
+{
+  "name": "Badge",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Badge name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Badge description"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Badge icon/emoji"
+    },
+    "criteria": {
+      "type": "string",
+      "description": "How to earn this badge"
+    },
+    "earned_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "badge_type": {
+      "type": "string",
+      "enum": [
+        "milestone",
+        "streak",
+        "completion",
+        "speed",
+        "special"
+      ],
+      "description": "Type of achievement"
+    },
+    "rarity": {
+      "type": "string",
+      "enum": [
+        "common",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "default": "common"
+    }
+  },
+  "required": [
+    "name",
+    "icon",
+    "badge_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

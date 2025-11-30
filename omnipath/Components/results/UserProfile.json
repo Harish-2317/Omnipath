@@ -1,0 +1,102 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "age": {
+      "type": "number",
+      "description": "User's age"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "other",
+        "prefer_not_to_say"
+      ],
+      "description": "User's gender (optional)"
+    },
+    "education_level": {
+      "type": "string",
+      "enum": [
+        "high_school",
+        "undergraduate",
+        "postgraduate",
+        "phd",
+        "other"
+      ],
+      "description": "Educational qualification"
+    },
+    "field_of_study": {
+      "type": "string",
+      "description": "Major or field of study"
+    },
+    "work_domain": {
+      "type": "string",
+      "description": "Interested work domain (AI, Web Dev, Finance, etc.)"
+    },
+    "career_goals": {
+      "type": "string",
+      "description": "Career aspirations and goals"
+    },
+    "learning_style": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "string",
+          "enum": [
+            "visual",
+            "auditory",
+            "kinesthetic",
+            "reading_writing"
+          ]
+        },
+        "score": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "User's learning style assessment results"
+    },
+    "quiz_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "education_level",
+    "work_domain"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

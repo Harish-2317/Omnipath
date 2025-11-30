@@ -1,0 +1,102 @@
+{
+  "name": "CareerRecommendation",
+  "type": "object",
+  "properties": {
+    "career_title": {
+      "type": "string",
+      "description": "Name of the recommended career"
+    },
+    "match_percentage": {
+      "type": "number",
+      "description": "Percentage match with user profile"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the career"
+    },
+    "required_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Skills needed for this career"
+    },
+    "salary_range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "default": "USD"
+        }
+      }
+    },
+    "growth_outlook": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "very_good",
+        "good",
+        "average",
+        "limited"
+      ]
+    },
+    "education_level": {
+      "type": "string",
+      "description": "Required education level"
+    },
+    "work_environment": {
+      "type": "string",
+      "description": "Typical work environment"
+    },
+    "personality_fit": {
+      "type": "object",
+      "description": "How well this career fits user's personality",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "assessment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of assessments used for this recommendation"
+    }
+  },
+  "required": [
+    "career_title",
+    "match_percentage"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

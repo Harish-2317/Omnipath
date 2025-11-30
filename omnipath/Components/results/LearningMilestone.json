@@ -1,0 +1,95 @@
+{
+  "name": "LearningMilestone",
+  "type": "object",
+  "properties": {
+    "career_path_id": {
+      "type": "string",
+      "description": "Associated career path ID"
+    },
+    "title": {
+      "type": "string",
+      "description": "Milestone title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Milestone description"
+    },
+    "order": {
+      "type": "number",
+      "description": "Order in the roadmap"
+    },
+    "category": {
+      "type": "string",
+      "description": "Skill category (e.g., Fundamentals, Advanced, Projects)"
+    },
+    "estimated_hours": {
+      "type": "number",
+      "description": "Estimated time to complete in hours"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "video",
+              "article",
+              "course",
+              "project",
+              "tutorial"
+            ]
+          }
+        }
+      },
+      "description": "Learning resources for this milestone"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "completion_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the milestone was completed"
+    }
+  },
+  "required": [
+    "career_path_id",
+    "title",
+    "order"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
